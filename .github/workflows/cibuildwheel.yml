@@ -43,6 +43,12 @@ jobs:
       - name: Install dependencies
         run: python -m pip install build twine
 
+      - name: Ensure version tag on fork
+        run: |
+          if [ -z "$(git tag -l 'v*')" ]; then
+            git tag v3.11.0 HEAD~1
+          fi
+
       - name: Build sdist
         id: sdist
         run: |
